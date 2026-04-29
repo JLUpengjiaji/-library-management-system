@@ -34,12 +34,12 @@ public class BorrowRecordController {
         return Result.success(records);
     }
 
-    @PostMapping("/borrow")
+    @PostMapping
     public Result<String> borrowBook(@Valid @RequestBody BorrowRequest request) {
         return borrowRecordService.borrowBook(request);
     }
 
-    @PostMapping("/return/{recordId}")
+    @PostMapping("/{recordId}/return")
     public Result<String> returnBook(@PathVariable Long recordId) {
         return borrowRecordService.returnBook(recordId);
     }

@@ -53,8 +53,11 @@ CREATE TABLE IF NOT EXISTS borrow_record (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='借阅记录表';
 
 -- 插入初始管理员账户（密码：admin123）
+-- 重要：后端启动时会通过 DataInitializer 自动创建/验证管理员账户
+-- 建议使用 DataInitializer 方式，因为它会生成正确的 BCrypt 密码哈希
+-- 如果需要手动执行此 SQL，请先运行 PasswordGenerator 工具类生成有效哈希
 INSERT INTO admin (username, password, name) VALUES 
-('admin', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5E', '系统管理员');
+('admin', '$2a$10$rBV2JDeWW3.vKyeQcM8fFO4777l4bOJTn.6rghPJhqAqxIuUxQa', '系统管理员');
 
 -- 插入示例图书
 INSERT INTO book (title, author, isbn, category, stock, available) VALUES 

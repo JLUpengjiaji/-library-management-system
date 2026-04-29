@@ -63,9 +63,9 @@ export const recordApi = {
     return request.get<Result<BorrowRecord[]>>(`/records/reader/${readerId}/unreturned`)
   },
   borrow: (data: BorrowRequest) => {
-    return request.post<Result<string>>('/records/borrow', data)
+    return request.post<Result<string>>('/records', data)
   },
   returnBook: (recordId: number) => {
-    return request.post<Result<string>>(`/records/return/${recordId}`)
+    return request.post<Result<string>>(`/records/${recordId}/return`)
   }
 }
